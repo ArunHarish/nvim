@@ -16,7 +16,10 @@ if vim.uv.fs_stat(THEME_LISTENER_SOCK) then
 
       -- Vim highlights
       vim.api.nvim_set_hl(0, 'Comment', { italic=true })
-      vim.api.nvim_set_hl(0, 'Keyword', { italic=true })
+      vim.api.nvim_set_hl(0, '@keyword', { italic=true })
+      vim.api.nvim_set_hl(0, '@function.call', { italic=true })
+      vim.api.nvim_set_hl(0, '@function.builtin', { italic=true })
+      vim.api.nvim_set_hl(0, 'MsgArea', { italic=true })
 
     end
   })
