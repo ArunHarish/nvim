@@ -1,4 +1,4 @@
-local server = { 'ts_ls', 'eslint', 'cssls', 'lua_ls', 'emmet_ls', 'pyright', 'html', 'omnisharp', 'clangd', 'jsonls', 'terraformls', 'docker_compose_language_service', 'bashls','rust_analyzer', 'vimls', 'snyk_ls', 'biome', 'cfn-lint', 'gopls', 'lemminx', 'yamlls' }
+local server = { 'ts_ls', 'eslint', 'cssls', 'lua_ls', 'emmet_ls', 'pyright', 'html', 'omnisharp', 'clangd', 'jsonls', 'terraformls', 'docker_compose_language_service', 'bashls','rust_analyzer', 'vimls', 'snyk_ls', 'biome', 'cfn-lint', 'gopls', 'lemminx', 'yamlls', 'arduino_language_server' }
 
 local lspconfig = require('lspconfig')
 local toggle_config = require('toggle-configurations')
@@ -117,6 +117,18 @@ vim.lsp.enable('omnisharp')
 
 vim.lsp.enable('jsonls')
 vim.lsp.enable('docker_compose_language_service')
+
+vim.lsp.config('arduino_language_server', {
+  cmd = {
+    "arduino-language-server",
+    "-cli-config", vim.fn.expand("~/.arduino15/arduino-cli.yaml"),
+    "-cli", "arduino-cli",
+    "-fqbn", "arduino:avr:uno",
+    "-clangd", "clangd",
+  },
+  filetypes = { "arduino" },
+})
+vim.lsp.enable('arduino_language_server')
 
 -- Formatters
 vim.lsp.config('biome', {
